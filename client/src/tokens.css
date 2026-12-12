@@ -1,0 +1,27 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 2.074rem; --text-section: 1.44rem; --text-title: 1.2rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Marca Sementes do Saber, lida do CSS do site (.hallmark/brand-spec.md) */
+  --color-paper: oklch(98.4% 0.009 88); --color-paper-2: oklch(96.2% 0.017 88); --color-paper-3: oklch(91.3% 0.025 89);
+  --color-ink: oklch(26% 0.011 107); --color-ink-2: oklch(38.8% 0.054 179); --color-muted: oklch(45.4% 0.017 89);
+  --color-rule: oklch(89% 0.02 89);
+  --color-accent: oklch(49.2% 0.071 174); --color-accent-ink: oklch(98.4% 0.009 88); --color-focus: oklch(55% 0.11 174);
+  --color-accent-soft: oklch(93.5% 0.03 172);
+  --color-field: oklch(38.8% 0.054 179); --color-field-2: oklch(32.9% 0.046 178); --color-field-ink: oklch(96.2% 0.017 88); --color-field-muted: oklch(84% 0.03 165);
+  --color-seal: oklch(76.1% 0.125 82); --color-seal-ink: oklch(26% 0.011 107); --color-seal-soft: oklch(94% 0.045 85); --color-seal-text: oklch(46% 0.079 54);
+  /* Série do funil: rampa de claridade no verde da marca; inativo fica neutro */
+  --serie-1: oklch(84% 0.06 172); --serie-2: oklch(71% 0.075 173); --serie-3: oklch(58% 0.075 174); --serie-4: oklch(44% 0.065 176); --serie-neutra: oklch(86% 0.02 89); --color-chart-edge: oklch(26% 0.011 107 / 0.18);
+  --color-error-soft: oklch(95% 0.03 27);
+  --color-scrim: oklch(26% 0.03 179 / 0.45);
+  --font-display: "Playfair Display", Georgia, ui-serif, serif; --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Dancing Script", cursive;
+  --display-weight: 600;
+  --radius-card: 16px; --radius-control: 10px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(20% 0.02 179 / 0.06);
+  --rail: 256px; --control: 40px; --control-s: 32px; --container-app: 1360px; --avatar: 36px; --avatar-l: 44px;
+  --tracking-display: -0.02em;
+}
