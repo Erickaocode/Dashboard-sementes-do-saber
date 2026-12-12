@@ -151,3 +151,16 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--verde); out
 .formulario .inteiro { grid-column: 1 / -1; }
 .acoes { display: flex; justify-content: flex-end; gap: 10px; }
 @media (max-width: 600px) { .formulario { grid-template-columns: 1fr; } }
+
+/* ---------- Página: Clientes ---------- */
+.filtros { display: grid; grid-template-columns: 1fr 220px; gap: 10px; margin-bottom: 14px; }
+.tabela-cartao { padding: 0; overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.tabela th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-suave); padding: 12px 16px; border-bottom: 1px solid var(--borda); }
+.tabela td { padding: 12px 16px; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: none; }
+.tabela .telefone { display: block; color: var(--verde); font-size: 0.85rem; text-decoration: none; }
+.acoes-linha { display: flex; gap: 6px; justify-content: flex-end; }
+.acoes-linha .botao { padding: 6px 10px; font-size: 0.85rem; }
+.excluir { margin-top: 14px; }
+@media (max-width: 600px) { .filtros { grid-template-columns: 1fr; } }
