@@ -6,6 +6,6 @@ export default defineConfig({
   server: {
     port: 5173,
     // Redireciona /api para o backend, assim o front nao precisa saber a porta
-    proxy: { '/api': 'http://localhost:3333' },
+    proxy: { '/api': 'http://localhost:3456' },
   },
 });

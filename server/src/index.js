@@ -6,7 +6,7 @@ import webhookRoutes from './routes/webhook.js';
 import painelRoutes from './routes/painel.js';
 
 const app = express();
-const PORT = process.env.PORT || 3333;
+const PORT = process.env.PORT || 3456;
 
 app.use(cors());
 app.use(express.json());
