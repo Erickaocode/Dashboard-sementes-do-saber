@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+
+# Dados reais de clientes (LGPD) - nunca versionar
+server/data/db.json
