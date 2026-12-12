@@ -1,37 +1,38 @@
 import { NavLink, Outlet } from 'react-router-dom';
-
-// Folhinha da marca, desenhada em SVG
-function Logo() {
-  return (
-    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="16" r="16" fill="#4f8a5b" />
-      <path d="M16 25V14" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-      <path d="M16 16c0-4 3-7 8-7 0 4-3 7-8 7Z" fill="#e6f0e4" />
-      <path d="M16 19c0-3-2.5-5.5-6.5-5.5 0 3 2.5 5.5 6.5 5.5Z" fill="#f6ebdd" />
-    </svg>
-  );
-}
+import Icone from './Icone.jsx';
 
 export default function Layout() {
   return (
-    <div className="layout">
-      <aside className="sidebar">
-        <div className="marca">
-          <Logo />
-          <div>
+    <div className="shell">
+      <aside className="trilho">
+        <NavLink to="/" className="marca" aria-label="Sementes do Saber, ir para o painel">
+          {/* Logo oficial, copiado do site (client/public/logo.svg) */}
+          <img src="/logo.svg" width="40" height="40" alt="" />
+          <span className="marca-texto">
             <strong>Sementes do Saber</strong>
-            <span>Painel de atendimentos</span>
-          </div>
-        </div>
+            <span>Atendimento</span>
+          </span>
+        </NavLink>
 
-        <nav className="menu">
-          <NavLink to="/" end>Painel</NavLink>
-          <NavLink to="/atendimentos">Atendimentos</NavLink>
-          <NavLink to="/clientes">Clientes</NavLink>
+        <nav className="menu" aria-label="Seções do painel">
+          <NavLink to="/" end>
+            <Icone nome="painel" />
+            Painel
+          </NavLink>
+          <NavLink to="/atendimentos">
+            <Icone nome="conversa" />
+            Atendimentos
+          </NavLink>
+          <NavLink to="/clientes">
+            <Icone nome="pessoas" />
+            Clientes
+          </NavLink>
         </nav>
+
+        <p className="trilho-rodape">Cultivando aprendizagens, colhendo conquistas</p>
       </aside>
 
-      <main className="conteudo">
+      <main className="area">
         <Outlet />
       </main>
     </div>
