@@ -40,12 +40,15 @@ Painel para gerenciar os **atendimentos** e **clientes** que chegam pelo WhatsAp
 Requisitos: Node.js 22.9 ou superior.
 
 ```bash
-npm run install:all      # instala dependências do server e do client
-npm run seed             # (opcional) cria dados fictícios para testar
-
-npm run dev:server       # terminal 1 -> API em http://localhost:3333
-npm run dev:client       # terminal 2 -> painel em http://localhost:5173
+npm install     # instala tudo (raiz, server e client)
+npm run seed    # (opcional) cria dados fictícios para testar
+npm run dev     # sobe a API (porta 3456) e o painel juntos
 ```
+
+Abra o endereço que aparecer em `[painel] Local:` (normalmente http://localhost:5173;
+se a porta estiver ocupada, o Vite usa a próxima, como 5174).
+
+Também dá para subir separado: `npm run dev:server` e `npm run dev:client`.
 
 ## Fluxo de uma mensagem
 
