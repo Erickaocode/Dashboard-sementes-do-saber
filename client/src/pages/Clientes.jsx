@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
-import { ETAPAS, formatarTelefone, linkWhatsApp, tempoRelativo } from '../constantes.js';
+import { ETAPAS, formatarTelefone, iniciais, linkWhatsApp, tempoRelativo } from '../constantes.js';
+import Icone from '../components/Icone.jsx';
 import Modal from '../components/Modal.jsx';
 import ClienteForm from '../components/ClienteForm.jsx';
 
-// Cor da etiqueta conforme a etapa do funil
-const corEtapa = { 'Novo contato': 'terra', Inativo: 'cinza' };
 
 export default function Clientes() {
   const [clientes, setClientes] = useState([]);
@@ -54,25 +53,38 @@ export default function Clientes() {
 
   return (
     <>
-      <div className="cabecalho">
+      <header className="topo">
         <div>
           <h1>Clientes</h1>
-          <p>{clientes.length} família(s) encontrada(s)</p>
+          <p className="topo-linha num" aria-live="polite">
+            {clientes.length} {clientes.length === 1 ? 'família encontrada' : 'famílias encontradas'}
+          </p>
         </div>
-        <button className="botao" onClick={() => setEditando({})}>+ Novo cliente</button>
-      </div>
+        <button type="button" className="botao" onClick={() => setEditando({})}>
+          <Icone nome="mais" tamanho={16} />
+          Novo cliente
+        </button>
+      </header>
 
       <div className="filtros">
-        <input placeholder="Buscar por nome, criança ou telefone" value={busca} onChange={(e) => setBusca(e.target.value)} />
-        <select value={etapa} onChange={(e) => setEtapa(e.target.value)}>
-          <option value="">Todas as etapas</option>
-          {ETAPAS.map((e) => <option key={e}>{e}</option>)}
-        </select>
+        <label className="busca">
+          <span className="visually-hidden">Buscar</span>
+          <Icone nome="busca" />
+          <input type="search" name="busca" placeholder="Nome, criança ou telefone" value={busca}
+            onChange={(e) => setBusca(e.target.value)} />
+        </label>
+        <label>
+          <span className="visually-hidden">Etapa</span>
+          <select name="etapa" value={etapa} onChange={(e) => setEtapa(e.target.value)}>
+            <option value="">Todas as etapas</option>
+            {ETAPAS.map((e) => <option key={e}>{e}</option>)}
+          </select>
+        </label>
       </div>
 
-      {erro && <p className="erro">{erro}</p>}
+      {erro && <p className="alerta erro" role="alert">{erro}</p>}
 
-      <div className="cartao tabela-cartao">
+      <div className="tabela-rolagem">
         <table className="tabela">
           <thead>
             <tr>
@@ -81,38 +93,50 @@ export default function Clientes() {
               <th>Serviço</th>
               <th>Etapa</th>
               <th>Atualizado</th>
-              <th />
+              <th><span className="visually-hidden">Ações</span></th>
             </tr>
           </thead>
           <tbody>
             {clientes.map((c) => (
               <tr key={c.id}>
-                <td>
-                  <strong>{c.nome}</strong>
-                  <a className="telefone" href={linkWhatsApp(c.telefone)} target="_blank" rel="noreferrer">
-                    {formatarTelefone(c.telefone)}
-                  </a>
+                <td data-rotulo="Responsável">
+                  <span className="pessoa">
+                    <span className="avatar" aria-hidden="true">{iniciais(c.nome)}</span>
+                    <span>
+                      <strong>{c.nome}</strong>
+                      <a className="telefone num" href={linkWhatsApp(c.telefone)} target="_blank" rel="noreferrer">
+                        {formatarTelefone(c.telefone)}
+                      </a>
+                    </span>
+                  </span>
                 </td>
-                <td>{c.paciente ? `${c.paciente}${c.idadePaciente ? `, ${c.idadePaciente} anos` : ''}` : '-'}</td>
-                <td>{c.servico}</td>
-                <td><span className={`etiqueta ${corEtapa[c.etapa] || ''}`}>{c.etapa}</span></td>
-                <td>{tempoRelativo(c.atualizadoEm)}</td>
-                <td className="acoes-linha">
-                  <button className="botao secundario" onClick={() => abrirAtendimento(c)}>Conversar</button>
-                  <button className="botao secundario" onClick={() => setEditando(c)}>Editar</button>
+                <td data-rotulo="Criança">{c.paciente ? `${c.paciente}${c.idadePaciente ? `, ${c.idadePaciente} anos` : ''}` : '-'}</td>
+                <td data-rotulo="Serviço">{c.servico}</td>
+                <td data-rotulo="Etapa"><span className="etiqueta" data-etapa={c.etapa}>{c.etapa}</span></td>
+                <td data-rotulo="Atualizado">{tempoRelativo(c.atualizadoEm)}</td>
+                <td className="acoes-celula">
+                  <span className="acoes-linha">
+                    <button type="button" className="botao quieto" onClick={() => abrirAtendimento(c)}>Conversar</button>
+                    <button type="button" className="botao quieto" onClick={() => setEditando(c)}>Editar</button>
+                  </span>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {clientes.length === 0 && <p className="vazio">Nenhum cliente encontrado.</p>}
+        {clientes.length === 0 && (
+          <div className="vazio">
+            <p><strong>Nenhum cliente encontrado.</strong></p>
+            <p>Ajuste a busca ou cadastre uma nova família.</p>
+          </div>
+        )}
       </div>
 
       {editando && (
         <Modal titulo={editando.id ? 'Editar cliente' : 'Novo cliente'} aoFechar={() => setEditando(null)}>
           <ClienteForm inicial={editando} aoSalvar={salvar} aoCancelar={() => setEditando(null)} />
           {editando.id && (
-            <button className="botao perigo excluir" onClick={() => excluir(editando)}>Excluir cliente</button>
+            <button type="button" className="botao perigo" onClick={() => excluir(editando)}>Excluir cliente</button>
           )}
         </Modal>
       )}

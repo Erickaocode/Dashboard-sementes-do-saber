@@ -29,50 +29,52 @@ export default function ClienteForm({ inicial, aoSalvar, aoCancelar }) {
   return (
     <form className="formulario" onSubmit={enviar}>
       <label>
-        Responsável*
-        <input value={form.nome} onChange={mudar('nome')} required />
+        <span>Responsável <em>obrigatório</em></span>
+        <input name="nome" autoComplete="name" value={form.nome} onChange={mudar('nome')} required aria-required="true" />
       </label>
       <label>
-        WhatsApp (com DDD)*
-        <input value={form.telefone} onChange={mudar('telefone')} placeholder="(11) 99999-0000" required />
+        <span>WhatsApp com DDD <em>obrigatório</em></span>
+        <input name="telefone" type="tel" autoComplete="tel-national" inputMode="tel" value={form.telefone}
+          onChange={mudar('telefone')} placeholder="(11) 99999-0000" required aria-required="true" />
       </label>
       <label>
-        Nome da criança/adolescente
-        <input value={form.paciente} onChange={mudar('paciente')} />
+        <span>Nome da criança ou adolescente</span>
+        <input name="paciente" autoComplete="off" value={form.paciente} onChange={mudar('paciente')} />
       </label>
       <label>
-        Idade
-        <input value={form.idadePaciente} onChange={mudar('idadePaciente')} inputMode="numeric" />
+        <span>Idade</span>
+        <input name="idadePaciente" autoComplete="off" value={form.idadePaciente} onChange={mudar('idadePaciente')} inputMode="numeric" />
       </label>
       <label>
-        Serviço de interesse
-        <select value={form.servico} onChange={mudar('servico')}>
+        <span>Serviço de interesse</span>
+        <select name="servico" value={form.servico} onChange={mudar('servico')}>
           {SERVICOS.map((s) => <option key={s}>{s}</option>)}
         </select>
       </label>
       <label>
-        Como chegou até nós
-        <select value={form.origem} onChange={mudar('origem')}>
+        <span>Como chegou até nós</span>
+        <select name="origem" value={form.origem} onChange={mudar('origem')}>
           {ORIGENS.map((o) => <option key={o}>{o}</option>)}
         </select>
       </label>
       <label>
-        Etapa
-        <select value={form.etapa} onChange={mudar('etapa')}>
+        <span>Etapa</span>
+        <select name="etapa" value={form.etapa} onChange={mudar('etapa')}>
           {ETAPAS.map((e) => <option key={e}>{e}</option>)}
         </select>
       </label>
       <label className="inteiro">
-        Observações
-        <textarea rows="3" value={form.observacoes} onChange={mudar('observacoes')}
-          placeholder="Evite registrar dados de saúde além do necessário (LGPD)" />
+        <span>Observações</span>
+        <textarea name="observacoes" rows="3" value={form.observacoes} onChange={mudar('observacoes')}
+          aria-describedby="ajuda-observacoes" />
+        <small id="ajuda-observacoes" className="ajuda">Evite registrar dados de saúde além do necessário (LGPD).</small>
       </label>
 
-      {erro && <p className="erro inteiro">{erro}</p>}
+      {erro && <p className="alerta erro inteiro" role="alert">{erro}</p>}
 
       <div className="acoes inteiro">
-        <button type="button" className="botao secundario" onClick={aoCancelar}>Cancelar</button>
-        <button className="botao" disabled={salvando}>{salvando ? 'Salvando...' : 'Salvar'}</button>
+        <button type="button" className="botao quieto" onClick={aoCancelar}>Cancelar</button>
+        <button type="submit" className="botao" disabled={salvando} aria-busy={salvando}>{salvando ? 'Salvando…' : 'Salvar cliente'}</button>
       </div>
     </form>
   );
