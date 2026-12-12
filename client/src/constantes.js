@@ -26,6 +26,12 @@ export function tempoRelativo(iso) {
   return `há ${d} dia${d > 1 ? 's' : ''}`;
 }
 
+// "Mariana Souza" -> "MS" (usado no avatar)
+export function iniciais(nome = '') {
+  const partes = nome.trim().split(/\s+/).filter(Boolean);
+  return ((partes[0]?.[0] || '') + (partes.length > 1 ? partes.at(-1)[0] : '')).toUpperCase() || '?';
+}
+
 export function formatarHora(iso) {
   return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 }
