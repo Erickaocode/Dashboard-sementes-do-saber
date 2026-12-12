@@ -44,8 +44,11 @@ export default function Clientes() {
     carregar();
   }
 
+  // Reaproveita um atendimento em andamento; só cria um novo se não houver
   async function abrirAtendimento(cliente) {
-    const atendimento = await api.criarAtendimento({ clienteId: cliente.id, assunto: 'Contato pela equipe' });
+    const doCliente = await api.listarAtendimentos({ clienteId: cliente.id });
+    const emAndamento = doCliente.find((a) => a.status !== 'Resolvido');
+    const atendimento = emAndamento || (await api.criarAtendimento({ clienteId: cliente.id, assunto: 'Contato pela equipe' }));
     navegar(`/atendimentos?id=${atendimento.id}`);
   }
 
