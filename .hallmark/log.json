@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "brand (Sementes do Saber)",
+  "axes": "light/high-contrast-serif/chromatic-green",
+  "hero": "none (app)",
+  "nav": "kept: brand-green rail with the site logo",
+  "footer": "none (app)",
+  "imagery": "none",
+  "photos": [],
+  "entry": "client/src/styles.css",
+  "fingerprint": "rail/queue-lead/hairline-figures/stacked-funnel/inbox/table",
+  "sections": [
+   "Painel: fila + numeros + funil + servicos",
+   "Atendimentos: lista + conversa",
+   "Clientes: filtros + tabela"
+  ],
+  "signature": "the queue of families waiting for a reply",
+  "waived": [
+   "65",
+   "39b",
+   "72"
+  ],
+  "prompt": "painel de atendimentos WhatsApp de clinica de neuropsicopedagogia",
+  "date": "2026-12-12"
+ }
+]
