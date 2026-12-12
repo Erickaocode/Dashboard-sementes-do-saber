@@ -1,3 +1,22 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Layout from './components/Layout.jsx';
+import './styles.css';
+
+// As páginas entram aqui nos próximos commits
+function EmBreve({ titulo }) {
+  return <h1>{titulo}</h1>;
+}
+
 export default function App() {
-  return <h1>Sementes do Saber</h1>;
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<EmBreve titulo="Painel" />} />
+          <Route path="/atendimentos" element={<EmBreve titulo="Atendimentos" />} />
+          <Route path="/clientes" element={<EmBreve titulo="Clientes" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
