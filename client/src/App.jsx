@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import Painel from './pages/Painel.jsx';
 import './styles.css';
 
 // As páginas entram aqui nos próximos commits
@@ -12,7 +13,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<EmBreve titulo="Painel" />} />
+          <Route path="/" element={<Painel />} />
           <Route path="/atendimentos" element={<EmBreve titulo="Atendimentos" />} />
           <Route path="/clientes" element={<EmBreve titulo="Clientes" />} />
         </Route>
